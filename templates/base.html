@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Ma'lumot qo'shish</h1>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="ism"
+                placeholder="Ism familiya"
+                required
+            >
+
+            <input
+                type="tel"
+                name="telefon"
+                placeholder="Telefon raqam"
+                required
+            >
+
+            <select name="yonalish" required>
+                <option value="">O'qish yo'nalishini tanlang</option>
+                <option value="IT">IT</option>
+                <option value="Ingliz tili">Ingliz tili</option>
+                <option value="Rus tili">Rus tili</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Boshqa">Boshqa</option>
+            </select>
+
+            <button type="submit">Saqlash</button>
+
+        </form>
+
+        <h2>Barcha odamlar</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Ism familiya</th>
+                <th>Telefon</th>
+                <th>Yo'nalish</th>
+            </tr>
+
+            {% for odam in odamlar %}
+            <tr>
+                <td>{{ odam[0] }}</td>
+                <td>{{ odam[1] }}</td>
+                <td>{{ odam[2] }}</td>
+                <td>{{ odam[3] }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>        
+</body>
+</html>
